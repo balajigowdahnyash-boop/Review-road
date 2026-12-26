@@ -12,7 +12,9 @@ Early-stage demonstration. The current Streamlit application uses four sample ro
 - Summary metrics for road health and sample pothole counts.
 - Sample maintenance priorities and waterlogging information.
 - Validated CSV upload (maximum 2 MB), with clear distinction between sample and user-supplied data.
-- Road issue reporting form with input validation. Reports are displayed temporarily, not stored or transmitted.
+- Filter survey records by maintenance priority and export CSV files.
+- Estimate repair volume, material and labour costs using manually entered measurements and editable example rates.
+- Record road issues in the current browser session, export them as CSV, or clear the session. Reports are not permanently stored or transmitted to authorities.
 
 ## Getting started
 
@@ -38,7 +40,8 @@ Open the local URL printed by Streamlit. No API keys are required for the demo.
 - Python, Streamlit and pandas
 - `app.py`: dashboard and issue reporting interface
 - `survey.py`: CSV schema and field validation
-- `tests/test_survey.py`: standard-library unit tests
+- `inspection.py`: repair cost calculation and spreadsheet-safe CSV export
+- `tests/`: standard-library unit tests
 - `requirements.txt`: dependencies
 - `LICENSE`: Apache License 2.0
 
@@ -59,12 +62,16 @@ Run the validation tests from the repository root:
 python -m unittest discover -s tests -v
 ```
 
+## Repair estimation
+
+Volume = measured area × depth. Estimated cost = volume × material rate + pothole count × labour rate. Rates are editable illustrative inputs, not verified market prices. The estimator excludes taxes, equipment and other site-specific costs. It does not automatically measure damage or calculate a certified pavement condition index.
+
 ## Roadmap (planned, not implemented)
 
 - Collect and evaluate appropriately sourced road survey datasets.
 - Integrate and evaluate computer-vision pothole detection on appropriately licensed datasets.
 - Investigate duplicate detection reduction and calibrated measurements.
-- Add persistent inspection records and export tools.
+- Add persistent inspection records and investigate additional export formats.
 - Establish reproducible tests and seek feedback from actual users.
 
 ## Contributions
