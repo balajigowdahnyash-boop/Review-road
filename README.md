@@ -55,6 +55,12 @@ See [model setup](docs/MODEL.md) for the YOLOv8 ONNX model contract and local we
 
 See [deployment guide](docs/DEPLOYMENT.md) for local setup, optional private SQLite storage and Streamlit hosting. Do not enable the shared archive on a public site. No public deployment has been provisioned.
 
+## Try the public demo locally or deploy it
+
+The included [example road survey](examples/road_survey.csv) contains synthetic data for testing CSV upload, filters and export. The GitHub Actions workflow includes dashboard startup and interactive filter/calculator checks.
+
+For a public demo, deploy the repository on [Streamlit Community Cloud](https://share.streamlit.io/) with branch `main` and entry point `app.py`. Leave private storage and model settings disabled until properly configured. See [deployment instructions](docs/DEPLOYMENT.md). A hosted URL will be added only after deployment is verified.
+
 ## CSV format and tests
 
 Upload a UTF-8 CSV with these exact column names:
