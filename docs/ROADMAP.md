@@ -7,10 +7,15 @@ A Streamlit dashboard using sample or validated user-supplied CSV road records a
 - [x] Validate CSV survey data against a defined schema.
 - [x] Add unit test cases for CSV validation.
 - [x] Add unit tests for repair calculation and CSV export.
-- [ ] Run tests in continuous integration and add dashboard integration tests.
+- [x] Add GitHub Actions test workflow (execution status not asserted).
+- [x] Add optional ONNX image/video inference and local webcam adapter (trained weights required).
+- [x] Add opt-in SQLite storage and PDF report exports.
+- [x] Document local and cloud deployment.
+- [ ] Verify CI results and add dashboard integration tests.
+- [ ] Provision a hosted demo.
 - [ ] Evaluate pothole detection with a licensed dataset and report reproducible precision and recall.
 - [ ] Validate calibration and duplicate counting against ground truth.
-- [ ] Document storage, privacy, exports and inspection workflows.
+- [ ] Add authenticated multi-user storage and privacy controls.
 - [ ] Obtain feedback from real users and track genuine issues.
 
-Milestones are proposals, not completed features. Sample road health scores are not certified engineering measurements.
+Checked milestones indicate code or documentation added, not validated production operation. Sample road health scores are not certified engineering measurements.
