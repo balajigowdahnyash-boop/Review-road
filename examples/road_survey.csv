@@ -1,0 +1,5 @@
+Road,Road Health,Potholes,Waterlogging,Priority
+Example Road A,85,1,No,Low
+Example Road B,45,6,Yes,High
+Example Road C,92,0,No,Low
+Example Road D,35,8,Yes,Critical
