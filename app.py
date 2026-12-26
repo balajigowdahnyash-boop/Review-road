@@ -3,12 +3,14 @@ import pandas as pd
 from survey import parse_survey
 from inspection import estimate_repair, safe_csv
 from pdf_report import make_pdf
+from road_hero import show_road_hero
 
 st.set_page_config(page_title="REVIVE ROAD", page_icon="🛣️", layout="wide")
 
 st.title("🛣️ REVIVE ROAD")
 st.subheader("ONE ROAD, MULTIPLE ROLES")
 st.write("Road inspection and maintenance planning prototype")
+show_road_hero()
 
 
 data = {
