@@ -2,6 +2,10 @@
 
 An open-source Python prototype for exploring road condition monitoring and maintenance prioritization using an accessible dashboard.
 
+**[Open the live REVIVE ROAD demo](https://revive-road-ai.streamlit.app/)**
+
+The hosted sample-data dashboard was deployed by the maintainer on Streamlit Community Cloud. AI inference remains optional and requires a trained model.
+
 ## Project status
 
 Early-stage demonstration. The current Streamlit application uses four sample road records by default and accepts user-supplied survey CSV files. Optional image, sampled video and local webcam inference adapters are provided, but require compatible trained pothole ONNX weights (not included). It does not receive IoT data or send reports to authorities. No measured model accuracy or real-world adoption is claimed.
@@ -53,13 +57,13 @@ Open the local URL printed by Streamlit. No API keys are required for the demo.
 
 See [model setup](docs/MODEL.md) for the YOLOv8 ONNX model contract and local webcam instructions. No model weights or measured accuracy are included.
 
-See [deployment guide](docs/DEPLOYMENT.md) for local setup, optional private SQLite storage and Streamlit hosting. Do not enable the shared archive on a public site. No public deployment has been provisioned.
+See [deployment guide](docs/DEPLOYMENT.md) for local setup, optional private SQLite storage and Streamlit hosting. Do not enable the shared archive on a public site. The public sample-data demo is hosted on Streamlit Community Cloud.
 
 ## Try the public demo locally or deploy it
 
 The included [example road survey](examples/road_survey.csv) contains synthetic data for testing CSV upload, filters and export. The GitHub Actions workflow includes dashboard startup and interactive filter/calculator checks.
 
-For a public demo, deploy the repository on [Streamlit Community Cloud](https://share.streamlit.io/) with branch `main` and entry point `app.py`. Leave private storage and model settings disabled until properly configured. See [deployment instructions](docs/DEPLOYMENT.md). A hosted URL will be added only after deployment is verified.
+For a public demo, deploy the repository on [Streamlit Community Cloud](https://share.streamlit.io/) with branch `main` and entry point `app.py`. Leave private storage and model settings disabled until properly configured. See [deployment instructions](docs/DEPLOYMENT.md). Open the [existing hosted demo](https://revive-road-ai.streamlit.app/) to try the dashboard.
 
 ## CSV format and tests
 
@@ -88,7 +92,7 @@ Volume = measured area × depth. Estimated cost = volume × material rate + poth
 - Obtain compatible trained weights and evaluate computer-vision detection on appropriately licensed datasets.
 - Investigate duplicate detection reduction and calibrated measurements.
 - Add authenticated multi-user storage, backups and additional export formats.
-- Verify automated test runs, add dashboard integration tests and seek feedback from actual users.
+- Verify the latest dashboard integration test results and seek feedback from actual users.
 
 ## Contributions
 
