@@ -4,13 +4,14 @@ An open-source Python prototype for exploring road condition monitoring and main
 
 ## Project status
 
-Early-stage demonstration. The current Streamlit application uses four sample road records. It does not yet perform live computer-vision detection, receive IoT data, or send reports to authorities. No measured model accuracy or real-world adoption is claimed.
+Early-stage demonstration. The current Streamlit application uses four sample road records by default and accepts user-supplied survey CSV files. It does not yet perform live computer-vision detection, receive IoT data, or send reports to authorities. No measured model accuracy or real-world adoption is claimed.
 
 ## Features
 
 - Road health dashboard, bar chart and condition table.
 - Summary metrics for road health and sample pothole counts.
 - Sample maintenance priorities and waterlogging information.
+- Validated CSV upload (maximum 2 MB), with clear distinction between sample and user-supplied data.
 - Road issue reporting form with input validation. Reports are displayed temporarily, not stored or transmitted.
 
 ## Getting started
@@ -36,12 +37,31 @@ Open the local URL printed by Streamlit. No API keys are required for the demo.
 
 - Python, Streamlit and pandas
 - `app.py`: dashboard and issue reporting interface
+- `survey.py`: CSV schema and field validation
+- `tests/test_survey.py`: standard-library unit tests
 - `requirements.txt`: dependencies
 - `LICENSE`: Apache License 2.0
 
+## CSV format and tests
+
+Upload a UTF-8 CSV with these exact column names:
+
+```csv
+Road,Road Health,Potholes,Waterlogging,Priority
+Road A,85,2,No,High
+```
+
+Health must be a finite number from 0 to 100, potholes a nonnegative integer, waterlogging Yes or No, and priority Low, Medium, High or Critical. Values are supplied by the uploader, not measured by this software.
+
+Run the validation tests from the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ## Roadmap (planned, not implemented)
 
-- Import and validate real road survey datasets.
+- Collect and evaluate appropriately sourced road survey datasets.
 - Integrate and evaluate computer-vision pothole detection on appropriately licensed datasets.
 - Investigate duplicate detection reduction and calibrated measurements.
 - Add persistent inspection records and export tools.
