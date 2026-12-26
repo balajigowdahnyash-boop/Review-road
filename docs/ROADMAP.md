@@ -1,11 +1,12 @@
 # Development roadmap
 
 ## Current baseline
-A Streamlit dashboard using sample road records and a temporary issue form.
+A Streamlit dashboard using sample or validated user-supplied CSV road records and a temporary issue form.
 
 ## Proposed milestones
-- [ ] Validate CSV survey data with explicit units and schema.
-- [ ] Add tests for validation, metrics and reporting.
+- [x] Validate CSV survey data against a defined schema.
+- [x] Add unit test cases for CSV validation.
+- [ ] Run tests in continuous integration and add tests for metrics and reporting.
 - [ ] Evaluate pothole detection with a licensed dataset and report reproducible precision and recall.
 - [ ] Validate calibration and duplicate counting against ground truth.
 - [ ] Document storage, privacy, exports and inspection workflows.
