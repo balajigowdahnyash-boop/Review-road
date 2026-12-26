@@ -12,6 +12,8 @@ Early-stage demonstration. The current Streamlit application uses four sample ro
 
 ## Features
 
+- Optional six-second silent [3D road background](docs/BACKGROUND.md), with a static default and reduced-motion support.
+
 - Road health dashboard, bar chart and condition table.
 - Summary metrics for road health and sample pothole counts.
 - Sample maintenance priorities and waterlogging information.
