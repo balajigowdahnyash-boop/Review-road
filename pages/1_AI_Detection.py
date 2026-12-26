@@ -5,7 +5,7 @@ import streamlit as st
 
 st.set_page_config(page_title="Road AI Detection", layout="wide")
 st.title("AI-assisted pothole inspection")
-st.caption("Experimental image and recorded-video inference. Results require human verification; detections across frames are not unique potholes.")
+st.caption("Experimental image and recorded-video inference. Results require human verification; clip-local candidate tracks are not verified unique potholes.")
 model = os.getenv("ROAD_MODEL_PATH", "")
 labels = [v.strip() for v in os.getenv("ROAD_MODEL_LABELS", "pothole").split(",") if v.strip()]
 if not model or not Path(model).is_file():
@@ -25,6 +25,7 @@ def session_for(path, modified):
 
 threshold = st.slider("Confidence threshold", 0.1, 0.95, 0.4, 0.05)
 kind = st.radio("Source", ["Image", "Recorded video", "Camera snapshot"])
+interval = st.slider("Sample every N video frames", 1, 30, 5, help="At most 60 samples and 900 decoded frames are analyzed.") if kind == "Recorded video" else 1
 uploaded = st.camera_input("Capture a road photo") if kind == "Camera snapshot" else st.file_uploader("Choose media (up to 50 MB)", type=["jpg","jpeg","png"] if kind == "Image" else ["mp4","avi","mov"])
 if uploaded and st.button("Analyze"):
     if uploaded.size > 50 * 1024 * 1024:
@@ -41,6 +42,8 @@ if uploaded and st.button("Analyze"):
             st.metric("Candidate potholes in image", len(found))
         else:
             from inspection import safe_csv
+            from tracking import CandidateTracker
+            tracker = CandidateTracker()
             with tempfile.TemporaryDirectory() as tmp:
                 path = str(Path(tmp)/("input"+Path(uploaded.name).suffix.lower()))
                 Path(path).write_bytes(uploaded.getvalue())
@@ -57,20 +60,26 @@ if uploaded and st.button("Analyze"):
                         if not ok:
                             break
                         frames += 1
-                        if frames % 15 != 1:
+                        if (frames - 1) % interval != 0:
                             continue
                         if frame.shape[0]*frame.shape[1] > 20_000_000:
                             raise ValueError("Video frame exceeds size limit.")
-                        found = detect(session, frame, labels, threshold)
+                        found = tracker.update(detect(session, frame, labels, threshold))
                         sampled += 1
                         preview.image(annotate(frame, found), channels="BGR")
                         for item in found:
-                            rows.append({"Frame": frames, "Confidence": item["confidence"], "Box": str(item["box"])})
+                            rows.append({"Frame": frames, "Track ID": item["track_id"], "Confirmed at sighting": item["track_confirmed"], "Confidence": item["confidence"], "Box": str(item["box"])})
                 finally:
                     cap.release()
                 if not sampled:
                     raise ValueError("Video contained no readable frames.")
-                st.write(f"Analyzed {sampled} sampled frames; {len(rows)} frame-level candidates. Repeated sightings may refer to the same pothole.")
-                st.download_button("Download candidate detections", safe_csv(rows, ["Frame","Confidence","Box"]), "detections.csv", "text/csv")
+                st.write(f"Analyzed {sampled} sampled frames out of {frames} decoded frames; {len(rows)} frame-level candidates.")
+                a, b = st.columns(2)
+                a.metric("Candidate tracks created", tracker.created_count)
+                b.metric("Confirmed candidate tracks", tracker.confirmed_count)
+                st.caption("Confirmed means at least two sightings; this is not a verified count of unique potholes. Fast camera movement or occlusion can cause tracking errors.")
+                if frames >= 900 or sampled >= 60:
+                    st.info("Analysis stopped at the configured processing limit; remaining video may not be analyzed.")
+                st.download_button("Download candidate detections", safe_csv(rows, ["Frame","Track ID","Confirmed at sighting","Confidence","Box"]), "detections.csv", "text/csv")
     except Exception as exc:
         st.error(f"Analysis failed ({type(exc).__name__}). Check the model contract, media format and operator logs.")
