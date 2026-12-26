@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 from survey import parse_survey
 from inspection import estimate_repair, safe_csv
+from pdf_report import make_pdf
 
 st.set_page_config(page_title="REVIVE ROAD", page_icon="🛣️", layout="wide")
 
@@ -88,6 +89,7 @@ if st.session_state.issue_reports:
     st.subheader("Session inspection reports")
     st.dataframe(pd.DataFrame(st.session_state.issue_reports), use_container_width=True)
     st.download_button("Export issue reports", safe_csv(st.session_state.issue_reports, ["Road", "Issue", "Details"]), "issue_reports.csv", "text/csv")
+    st.download_button("Download inspection PDF", make_pdf(st.session_state.issue_reports), "inspection.pdf", "application/pdf")
     if st.button("Clear session reports"):
         st.session_state.issue_reports = []
         st.rerun()
