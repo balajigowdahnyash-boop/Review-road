@@ -4,7 +4,7 @@ An open-source Python prototype for exploring road condition monitoring and main
 
 ## Project status
 
-Early-stage demonstration. The current Streamlit application uses four sample road records by default and accepts user-supplied survey CSV files. It does not yet perform live computer-vision detection, receive IoT data, or send reports to authorities. No measured model accuracy or real-world adoption is claimed.
+Early-stage demonstration. The current Streamlit application uses four sample road records by default and accepts user-supplied survey CSV files. Optional image, sampled video and local webcam inference adapters are provided, but require compatible trained pothole ONNX weights (not included). It does not receive IoT data or send reports to authorities. No measured model accuracy or real-world adoption is claimed.
 
 ## Features
 
@@ -15,6 +15,10 @@ Early-stage demonstration. The current Streamlit application uses four sample ro
 - Filter survey records by maintenance priority and export CSV files.
 - Estimate repair volume, material and labour costs using manually entered measurements and editable example rates.
 - Record road issues in the current browser session, export them as CSV, or clear the session. Reports are not permanently stored or transmitted to authorities.
+
+- PDF export for session reports and a private opt-in SQLite inspection archive.
+- Optional ONNX CPU inference for uploaded images, recorded video and camera snapshots, plus a separate local webcam preview.
+- Frame-level candidate export and non-maximum suppression. Repeated video sightings are not counted as unique potholes.
 
 ## Getting started
 
@@ -45,6 +49,12 @@ Open the local URL printed by Streamlit. No API keys are required for the demo.
 - `requirements.txt`: dependencies
 - `LICENSE`: Apache License 2.0
 
+## AI detection and storage
+
+See [model setup](docs/MODEL.md) for the YOLOv8 ONNX model contract and local webcam instructions. No model weights or measured accuracy are included.
+
+See [deployment guide](docs/DEPLOYMENT.md) for local setup, optional private SQLite storage and Streamlit hosting. Do not enable the shared archive on a public site. No public deployment has been provisioned.
+
 ## CSV format and tests
 
 Upload a UTF-8 CSV with these exact column names:
@@ -69,10 +79,10 @@ Volume = measured area × depth. Estimated cost = volume × material rate + poth
 ## Roadmap (planned, not implemented)
 
 - Collect and evaluate appropriately sourced road survey datasets.
-- Integrate and evaluate computer-vision pothole detection on appropriately licensed datasets.
+- Obtain compatible trained weights and evaluate computer-vision detection on appropriately licensed datasets.
 - Investigate duplicate detection reduction and calibrated measurements.
-- Add persistent inspection records and investigate additional export formats.
-- Establish reproducible tests and seek feedback from actual users.
+- Add authenticated multi-user storage, backups and additional export formats.
+- Verify automated test runs, add dashboard integration tests and seek feedback from actual users.
 
 ## Contributions
 
