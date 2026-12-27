@@ -12,6 +12,8 @@ Early-stage demonstration. The current Streamlit application uses four sample ro
 
 ## Features
 
+- Session-local [road issue mapping](docs/MAPPING.md) with manually supplied coordinates, priority filters, optional map display and CSV/GeoJSON export.
+
 - Optional six-second silent [3D road background](docs/BACKGROUND.md), with a static default and reduced-motion support.
 
 - Road health dashboard, bar chart and condition table.
