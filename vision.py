@@ -58,6 +58,7 @@ def annotate(frame, detections):
     for d in detections:
         x,y,w,h = d["box"]
         cv2.rectangle(output,(x,y),(x+w,y+h),(0,200,255),2)
-        cv2.putText(output,f"Pothole {d['confidence']:.2f}",(x,max(15,y-5)),
+        tag = f"Track {d['track_id']}" if "track_id" in d else "Pothole"
+        cv2.putText(output,f"{tag} {d['confidence']:.2f}",(x,max(15,y-5)),
                     cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,200,255),2)
     return output
