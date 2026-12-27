@@ -57,7 +57,7 @@ Open the local URL printed by Streamlit. No API keys are required for the demo.
 
 ## AI detection and storage
 
-See [model setup](docs/MODEL.md) for the YOLOv8 ONNX model contract and local webcam instructions. No model weights or measured accuracy are included.
+See [model setup](docs/MODEL.md) for the YOLOv8 ONNX model contract and local webcam instructions. No model weights or measured accuracy are included. See [detector evaluation](docs/EVALUATION.md) for fixed-threshold precision, recall and F1 evaluation on a licensed, held-out dataset.
 
 See [deployment guide](docs/DEPLOYMENT.md) for local setup, optional private SQLite storage and Streamlit hosting. Do not enable the shared archive on a public site. The public sample-data demo is hosted on Streamlit Community Cloud.
 
